@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXEMOTO | Elite Automotive Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Premium Styles */
+        html { scroll-behavior: smooth; }
+        body { background-color: #050505; color: #ffffff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .serif { font-family: 'Playfair Display', serif; }
+        .gold-text { color: #D4AF37; }
+        .gold-bg { background-color: #D4AF37; }
+        .border-gold { border-color: #D4AF37; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 10px; }
+
+        /* Glassmorphism Navbar */
+        .glass-nav { 
+            background: rgba(5, 5, 5, 0.85); 
+            backdrop-filter: blur(20px); 
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1); 
+        }
+
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.2, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Slider Logic */
+        .slide { display: none; opacity: 0; transition: opacity 1.5s ease-in-out; }
+        .slide.active { display: block; opacity: 1; }
+
+        /* Product Card Effects */
+        .product-card { 
+            background: #0d0d0d; 
+            border: 1px solid rgba(255,255,255,0.05); 
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover { 
+            border-color: #D4AF37; 
+            transform: translateY(-12px); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7); 
+        }
+        .img-zoom { overflow: hidden; }
+        .img-zoom img { transition: transform 1.2s ease; filter: brightness(0.8); }
+        .product-card:hover .img-zoom img { transform: scale(1.1); filter: brightness(1); }
+
+        /* Mobile Menu */
+        #mobile-menu { transition: transform 0.6s cubic-bezier(0.8, 0, 0.2, 1); transform: translateX(100%); }
+        #mobile-menu.active { transform: translateX(0); }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-[100] glass-nav px-6 lg:px-16 py-6 flex justify-between items-center">
+        <div class="text-2xl font-bold tracking-[0.5em] uppercase gold-text cursor-pointer" onclick="window.scrollTo(0,0)">
+            LUXE<span class="text-white">MOTO</span>
+        </div>
+        
+        <div class="hidden lg:flex space-x-12 text-[10px] uppercase tracking-[0.3em] font-medium">
+            <a href="#home" class="hover:gold-text transition-colors">Home</a>
+            <a href="#inventory" class="hover:gold-text transition-colors">Inventory</a>
+            <a href="#compare" class="hover:gold-text transition-colors">Compare</a>
+            <a href="#about" class="hover:gold-text transition-colors">About</a>
+            <a href="#contact" class="hover:gold-text transition-colors">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a href="mailto:mbaqibillah92@gmail.com" class="hidden md:block text-[10px] gold-text border border-gold px-6 py-2 uppercase tracking-widest hover:bg-gold-bg hover:text-black transition-all">Direct Inquiry</a>
+            <button id="menu-open" class="lg:hidden gold-text">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8h16M4 16h16"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[110] bg-[#050505] flex flex-col items-center justify-center space-y-10 text-3xl serif italic lg:hidden">
+        <button id="menu-close" class="absolute top-8 right-8 gold-text">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <a href="#home" class="mob-link">Home</a>
+        <a href="#inventory" class="mob-link">Inventory</a>
+        <a href="#compare" class="mob-link">Compare</a>
+        <a href="#about" class="mob-link">Heritage</a>
+        <a href="#contact" class="mob-link">Contact</a>
+    </div>
+
+    <section id="home" class="relative h-screen w-full overflow-hidden">
+        <div class="slide active absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1920" class="w-full h-full object-cover brightness-[0.2]" alt="Luxury Car 1">
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+                <h1 class="serif text-6xl md:text-9xl mb-6 italic reveal active">Elegance <span class="gold-text">Defined.</span></h1>
+                <p class="tracking-[0.8em] uppercase text-gray-400 text-[10px] md:text-sm mb-10">Hand-Selected Automotive Masterpieces</p>
+                <a href="#inventory" class="gold-bg text-black px-12 py-5 font-bold uppercase text-[10px] tracking-widest hover:bg-white transition-all">Discover Collection</a>
+            </div>
+        </div>
+        <div class="slide absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1542362567-b05503f3f5f4?auto=format&fit=crop&q=80&w=1920" class="w-full h-full object-cover brightness-[0.2]" alt="Luxury Car 2">
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+                <h1 class="serif text-6xl md:text-9xl mb-6 italic">Pure <span class="gold-text">Velocity.</span></h1>
+                <p class="tracking-[0.8em] uppercase text-gray-400 text-[10px] md:text-sm mb-10">Experience The Zenith of Speed</p>
+                <a href="#compare" class="gold-bg text-black px-12 py-5 font-bold uppercase text-[10px] tracking-widest hover:bg-white transition-all">Compare Specs</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="inventory" class="py-32 px-6 lg:px-20 bg-[#080808]">
+        <div class="max-w-[1440px] mx-auto">
+            <div class="text-center mb-24 reveal">
+                <h2 class="serif text-5xl lg:text-7xl italic mb-4">The 2026 Fleet</h2>
+                <div class="h-1 w-24 gold-bg mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="product-card reveal">
+                    <div class="img-zoom"><img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&h=600&fit=crop" class="w-full h-64 object-cover"></div>
+                    <div class="p-8">
+                        <h3 class="serif text-2xl italic mb-2">Ferrari F8 Tributo</h3>
+                        <p class="gold-text text-sm mb-6 tracking-widest">$312,000</p>
+                        <button class="w-full py-3 border border-white/10 text-[9px] uppercase tracking-[0.3em] hover:bg-gold-bg hover:text-black transition-all">Enquire Now</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="img-zoom"><img src="https://www.lamborghini.com/sites/it-en/files/DAM/lamborghini/facelift_2019/model_detail/aventador/svj/2021/03_19/aventador_svj_overview_m.jpg" class="w-full h-64 object-cover"></div>
+                    <div class="p-8">
+                        <h3 class="serif text-2xl italic mb-2">Lamborghini SVJ</h3>
+                        <p class="gold-text text-sm mb-6 tracking-widest">$517,000</p>
+                        <button class="w-full py-3 border border-white/10 text-[9px] uppercase tracking-[0.3em] hover:bg-gold-bg hover:text-black transition-all">Enquire Now</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="img-zoom"><img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=800&h=600&fit=crop" class="w-full h-64 object-cover"></div>
+                    <div class="p-8">
+                        <h3 class="serif text-2xl italic mb-2">Aston Martin DBS</h3>
+                        <p class="gold-text text-sm mb-6 tracking-widest">$330,000</p>
+                        <button class="w-full py-3 border border-white/10 text-[9px] uppercase tracking-[0.3em] hover:bg-gold-bg hover:text-black transition-all">Enquire Now</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="img-zoom"><img src="https://cimg0.ibsrv.net/ibimg/hgm/1920x1080-1/100/789/porsche-911-carrera_100789608.jpg" class="w-full h-64 object-cover"></div>
+                    <div class="p-8">
+                        <h3 class="serif text-2xl italic mb-2">Porsche 911 GT3</h3>
+                        <p class="gold-text text-sm mb-6 tracking-widest">$197,000</p>
+                        <button class="w-full py-3 border border-white/10 text-[9px] uppercase tracking-[0.3em] hover:bg-gold-bg hover:text-black transition-all">Enquire Now</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="img-zoom"><img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&h=600&fit=crop" class="w-full h-64 object-cover"></div>
+                    <div class="p-8">
+                        <h3 class="serif text-2xl italic mb-2">AMG GT Black</h3>
+                        <p class="gold-text text-sm mb-6 tracking-widest">$325,000</p>
+                        <button class="w-full py-3 border border-white/10 text-[9px] uppercase tracking-[0.3em] hover:bg-gold-bg hover:text-black transition-all">Enquire Now</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="img-zoom"><img src="https://cache4.pakwheels.com/system/car_generation_pictures/5730/original/2021-rolls-royce-ghost-front.jpg?1631524276" class="w-full h-64 object-cover"></div>
+                    <div class="p-8">
+                        <h3 class="serif text-2xl italic mb-2">Rolls Royce Ghost</h3>
+                        <p class="gold-text text-sm mb-6 tracking-widest">$345,000</p>
+                        <button class="w-full py-3 border border-white/10 text-[9px] uppercase tracking-[0.3em] hover:bg-gold-bg hover:text-black transition-all">Enquire Now</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="img-zoom"><img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&h=600&fit=crop" class="w-full h-64 object-cover"></div>
+                    <div class="p-8">
+                        <h3 class="serif text-2xl italic mb-2">BMW M8 Comp</h3>
+                        <p class="gold-text text-sm mb-6 tracking-widest">$140,000</p>
+                        <button class="w-full py-3 border border-white/10 text-[9px] uppercase tracking-[0.3em] hover:bg-gold-bg hover:text-black transition-all">Enquire Now</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <div class="img-zoom"><img src="https://images.unsplash.com/photo-1541443131876-44b03de101c5?w=800&h=600&fit=crop" class="w-full h-64 object-cover"></div>
+                    <div class="p-8">
+                        <h3 class="serif text-2xl italic mb-2">Maserati MC20</h3>
+                        <p class="gold-text text-sm mb-6 tracking-widest">$215,000</p>
+                        <button class="w-full py-3 border border-white/10 text-[9px] uppercase tracking-[0.3em] hover:bg-gold-bg hover:text-black transition-all">Enquire Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="compare" class="py-32 bg-zinc-950 px-6">
+        <div class="max-w-5xl mx-auto reveal">
+            <h2 class="serif text-5xl italic text-center mb-16 underline decoration-gold/30 underline-offset-8">Performance Matrix</h2>
+            <div class="overflow-x-auto rounded-xl border border-white/5">
+                <table class="w-full text-left">
+                    <thead class="bg-zinc-900/50 gold-text uppercase text-[10px] tracking-[0.4em]">
+                        <tr>
+                            <th class="p-8 border-b border-white/5">Specification</th>
+                            <th class="p-8 border-b border-white/5">Hyper-Class</th>
+                            <th class="p-8 border-b border-white/5">GT-Class</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-400 text-sm">
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="p-8 border-b border-white/5 text-white font-bold">Chassis Design</td>
+                            <td class="p-8 border-b border-white/5 italic">Full Carbon Monocoque</td>
+                            <td class="p-8 border-b border-white/5 italic">Titanium Spaceframe</td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="p-8 border-b border-white/5 text-white font-bold">0-60 MPH</td>
+                            <td class="p-8 border-b border-white/5 italic">2.4 Seconds</td>
+                            <td class="p-8 border-b border-white/5 italic">3.1 Seconds</td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="p-8 border-b border-white/5 text-white font-bold">Top Velocity</td>
+                            <td class="p-8 border-b border-white/5 italic">260+ MPH</td>
+                            <td class="p-8 border-b border-white/5 italic">215 MPH</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 px-6 bg-zinc-950 border-t border-white/5">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <span class="gold-text uppercase tracking-[0.6em] text-[10px]">A Century of Heritage</span>
+            <h2 class="serif text-6xl italic mt-6 mb-12">The Soul of the Machine.</h2>
+            <p class="text-gray-500 leading-relaxed text-lg italic px-8">
+                "We believe that a vehicle is not just a mode of transport, but a vessel for the spirit. Every curve is an emotion, every gear shift is a heartbeat. LuxeMoto curates only the rarest specimens of automotive evolution for the world's most discerning collectors."
+            </p>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-6 bg-[#050505]">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 reveal">
+            <div>
+                <h2 class="serif text-5xl italic gold-text mb-8">Establish Contact.</h2>
+                <p class="text-gray-500 mb-12">Our concierge is available 24/7 for private gallery viewings and bespoke inquiries.</p>
+                <form class="space-y-8">
+                    <input type="text" placeholder="Your Name" class="bg-transparent border-b border-white/20 w-full py-4 outline-none focus:border-gold transition-all text-sm font-light">
+                    <input type="email" placeholder="Email Address" class="bg-transparent border-b border-white/20 w-full py-4 outline-none focus:border-gold transition-all text-sm font-light">
+                    <textarea placeholder="Your Message" rows="4" class="bg-transparent border-b border-white/20 w-full py-4 outline-none focus:border-gold transition-all text-sm font-light"></textarea>
+                    <button class="gold-bg text-black px-12 py-4 uppercase text-[10px] tracking-widest font-bold hover:bg-white transition-all">Submit Inquiry</button>
+                </form>
+            </div>
+            <div class="flex flex-col justify-center space-y-12">
+                <div>
+                    <h4 class="gold-text uppercase tracking-[0.3em] text-[10px] mb-4">Direct Email</h4>
+                    <a href="mailto:mbaqibillah92@gmail.com" class="text-2xl font-light hover:text-gold transition-colors">mbaqibillah92@gmail.com</a>
+                </div>
+                <div>
+                    <h4 class="gold-text uppercase tracking-[0.3em] text-[10px] mb-4">Gallery Location</h4>
+                    <p class="text-gray-400">101 Mayfair Square, London, W1J 8AJ<br>United Kingdom</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-20 px-10 border-t border-white/5 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');"></div>
+        
+        <div class="max-w-7xl mx-auto text-center relative z-10">
+            <div class="text-4xl font-bold tracking-[0.8em] gold-text mb-12">LUXEMOTO</div>
+            <div class="flex justify-center space-x-12 text-[10px] uppercase tracking-widest text-zinc-500 mb-12">
+                <a href="#inventory" class="hover:text-white transition-colors">Collection</a>
+                <a href="#about" class="hover:text-white transition-colors">Heritage</a>
+                <a href="mailto:mbaqibillah92@gmail.com" class="hover:text-white transition-colors">Support</a>
+            </div>
+            <p class="text-[9px] tracking-[0.5em] text-zinc-800 uppercase mb-4">© 2026 LUXEMOTO AUTOMOTIVE GROUP. ALL RIGHTS RESERVED.</p>
+            <p class="text-[10px] text-zinc-600 italic">Curated by: <a href="mailto:mbaqibillah92@gmail.com" class="hover:text-gold transition-colors">mbaqibillah92@gmail.com</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // MOBILE MENU TOGGLE
+        const menu = document.getElementById('mobile-menu');
+        const openBtn = document.getElementById('menu-open');
+        const closeBtn = document.getElementById('menu-close');
+        const links = document.querySelectorAll('.mob-link');
+
+        openBtn.onclick = () => menu.classList.add('active');
+        closeBtn.onclick = () => menu.classList.remove('active');
+        links.forEach(link => link.onclick = () => menu.classList.remove('active'));
+
+        // HERO SLIDER LOGIC
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(nextSlide, 5000); // Change slide every 5 seconds
+
+        // SCROLL REVEAL OBSERVER
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // SMOOTH ANCHOR SCROLLING
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
